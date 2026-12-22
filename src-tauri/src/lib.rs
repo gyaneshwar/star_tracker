@@ -1,27 +1,30 @@
+//! Star Tracker desktop application core.
+
 mod logging;
-pub mod storage;
+mod storage;
+
+use std::sync::Mutex;
 
 use tauri::Manager;
 
 /// Starts the Star Tracker desktop application.
 pub fn run() {
-    logging::install_panic_hook();
-
-    tauri::Builder::default()
+    let result = tauri::Builder::default()
         .setup(|app| {
             let log_directory = app.path().app_log_dir().ok();
             logging::init(log_directory.as_deref());
+            logging::install_panic_hook();
 
-            if let Err(error) = initialize_database(app) {
-                log::error!("failed to initialise database: {error}");
-                return Err(error.into());
-            }
-
+            initialize_database(app)?;
             log::info!("Star Tracker started");
             Ok(())
         })
-        .run(tauri::generate_context!())
-        .expect("error while running Star Tracker");
+        .run(tauri::generate_context!());
+
+    if let Err(error) = result {
+        log::error!("Star Tracker stopped with error: {error}");
+        std::process::exit(1);
+    }
 }
 
 fn initialize_database(app: &tauri::App) -> Result<(), Box<dyn std::error::Error>> {
@@ -30,7 +33,7 @@ fn initialize_database(app: &tauri::App) -> Result<(), Box<dyn std::error::Error
 
     let database_path = data_directory.join("star-tracker.db");
     let connection = storage::open_database(&database_path)?;
-    app.manage(storage::Database::new(connection));
+    app.manage(Mutex::new(connection));
 
     Ok(())
 }

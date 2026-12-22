@@ -25,6 +25,8 @@ cargo build --manifest-path src-tauri/Cargo.toml
 npm run tauri build
 ```
 
+No installer bundle is produced yet (`bundle.active` is `false`).
+
 The app writes runtime errors to `star-tracker.log` in the platform log directory
 (for example `~/Library/Logs/com.startracker.app/star-tracker.log` on macOS).
 Set `RUST_LOG` to adjust the log filter (defaults to `info`).

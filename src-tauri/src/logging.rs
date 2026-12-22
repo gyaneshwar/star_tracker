@@ -1,3 +1,5 @@
+//! Process logging and panic reporting.
+
 use std::fs::{self, File};
 use std::io;
 use std::path::Path;
@@ -14,8 +16,8 @@ pub fn init(log_directory: Option<&Path>) {
     let mut builder = Builder::from_env(Env::default().default_filter_or("info"));
     builder.format_timestamp_secs();
 
-    if let Some(directory) = log_directory {
-        match open_log_file(directory) {
+    match log_directory {
+        Some(directory) => match open_log_file(directory) {
             Ok(file) => {
                 builder.target(Target::Pipe(Box::new(file)));
             }
@@ -25,7 +27,8 @@ pub fn init(log_directory: Option<&Path>) {
                     directory.display()
                 );
             }
-        }
+        },
+        None => eprintln!("could not resolve log directory; logging to stderr"),
     }
 
     // Ignore an already-initialised logger (for example in a test harness).
