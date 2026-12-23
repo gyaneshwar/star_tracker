@@ -4,11 +4,11 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** completed
 
-- [ ] Tauri v2 project builds and runs (Rust core + system webview), per ADR-0001.
-- [ ] Frontend toolchain (Vite + vanilla TypeScript) compiles and serves, per ADR-0003.
-- [ ] The timer window opens transparent, frameless, always-on-top, and without a taskbar entry.
-- [ ] Bundled SQLite dependency (rusqlite) is available and initialises a connection, per ADR-0002.
-- [ ] Error logging is configured so runtime errors are written to a log.
-- [ ] A clean `npm`/`cargo` build succeeds from a fresh checkout with no manual installation beyond the documented toolchain.
+- [x] Tauri v2 project builds and runs (Rust core + system webview), per ADR-0001.
+- [x] Frontend toolchain (Vite + vanilla TypeScript) compiles and serves, per ADR-0003.
+- [x] The timer window opens transparent, frameless, always-on-top, and without a taskbar entry.
+- [x] Bundled SQLite dependency (rusqlite) is available and initialises a connection, per ADR-0002.
+- [x] Error logging is configured so runtime errors are written to a log.
+- [x] A clean `npm`/`cargo` build succeeds from a fresh checkout with no manual installation beyond the documented toolchain.

@@ -33,6 +33,7 @@ Set `RUST_LOG` to adjust the log filter (defaults to `info`).
 
 ## Documentation
 
+- [Architecture](./docs/architecture.md)
 - [Specification](./.scratch/star-tracker/spec.md)
 - [Domain glossary](./GLOSSARY.md)
 - Architecture decisions in [docs/adr](./docs/adr)
