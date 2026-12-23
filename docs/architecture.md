@@ -2,7 +2,7 @@
 
 Star Tracker is a Tauri v2 desktop app: a vanilla TypeScript frontend in the system webview, a Rust core, and a bundled SQLite database. Decisions: [ADR-0001](./adr/0001-tauri-v2-window-layer.md), [ADR-0002](./adr/0002-sqlite-for-storage.md), [ADR-0003](./adr/0003-vanilla-typescript-frontend.md). Behaviour is specified in the [spec](../.scratch/star-tracker/spec.md).
 
-The diagrams show the target architecture. The scaffold holds the window layer, the SQLite connection (`storage.rs`), and logging (`logging.rs`); the `Tracker` seam, Tauri commands, and frontend panels are built by the feature issues under `.scratch/star-tracker/issues/`.
+The diagrams show the target architecture. The scaffold holds the window layer, the SQLite connection and schema migrations (`storage.rs`, `migrations/`), and logging (`logging.rs`); the `Tracker` seam, Tauri commands, and frontend panels are built by the feature issues under `.scratch/star-tracker/issues/`.
 
 ## Layers
 
@@ -39,7 +39,7 @@ flowchart TB
 - The **frontend** renders state and forwards user events; it holds no domain logic.
 - **Tauri commands** are thin one-to-one pass-throughs to `Tracker`; only they reference Tauri.
 - **`Tracker`** is the single seam that owns all behaviour and the only side tests enter; keep it free of Tauri and webview dependencies.
-- **`storage.rs`** opens `star-tracker.db` from the app data directory with `PRAGMA foreign_keys = ON`; **`logging.rs`** writes runtime errors and panics to `star-tracker.log` in the platform log directory, falling back to stderr.
+- **`storage.rs`** opens `star-tracker.db` from the app data directory with `PRAGMA foreign_keys = ON`, applies pending SQL migrations from `migrations/` during startup, and tracks the applied version in `PRAGMA user_version`; **`logging.rs`** writes runtime errors and panics to `star-tracker.log` in the platform log directory, falling back to stderr.
 
 ## Feature modules
 
@@ -83,3 +83,69 @@ sequenceDiagram
     Cmd-->>Panel: result
     Panel->>Panel: render state
 ```
+
+## Schema
+
+The SQLite schema is defined in [0001_initial_schema.sql](../src-tauri/migrations/0001_initial_schema.sql) and applied as a migration by `storage.rs` on startup. Timestamps are ISO-8601 UTC text.
+
+```mermaid
+erDiagram
+    sessions ||--o{ todos : "owns (SET NULL)"
+    sessions ||--o{ check_ins : "owns (SET NULL)"
+    todos ||--o{ in_progress_logs : "tracks (CASCADE)"
+    todos ||--|| todo_times : "has (CASCADE)"
+
+    sessions {
+        INTEGER id PK
+        TEXT logged_in_at
+        TEXT logged_off_at "nullable"
+        INTEGER time_spent_seconds "generated: strftime diff"
+    }
+
+    todos {
+        INTEGER id PK
+        INTEGER session_id FK "nullable"
+        TEXT text
+        INTEGER position
+        INTEGER done "0|1"
+        INTEGER carries_forward "1 - done"
+        INTEGER resume_in_progress "0|1; pending TODOs stopped by Log off"
+        TEXT created_at
+        TEXT done_at "nullable"
+    }
+
+    in_progress_logs {
+        INTEGER id PK
+        INTEGER todo_id FK
+        TEXT started_at
+        TEXT stopped_at "nullable"
+        TEXT pause_reason "nullable; requires stopped_at"
+    }
+
+    todo_times {
+        INTEGER todo_id PK "FK to todos"
+        INTEGER idle_seconds ">= 0; lifecycle time minus In progress"
+        INTEGER time_spent_seconds ">= 0; accumulated In progress time"
+    }
+
+    check_ins {
+        INTEGER id PK
+        INTEGER session_id FK "nullable"
+        TEXT situation "nullable"
+        TEXT task "nullable"
+        TEXT action "required, non-blank"
+        TEXT result "nullable"
+        TEXT saved_at
+    }
+
+    configuration {
+        TEXT key PK
+        TEXT value "JSON, json_valid()"
+    }
+```
+
+- `in_progress_logs_one_open_per_todo` is a partial unique index: at most one log with `stopped_at IS NULL` per TODO.
+- `configuration` is a key/value store independent of the other tables. Seeded keys: `stages`, `categorization_keywords`, `ideal_timeout_seconds`, `shape`, `sizes`, `countdown_duration_seconds`.
+- `check_ins` stores only the STAR fields (Situation, Task, Action, Result) and `saved_at`. TODOs parsed from a Check-in's TODO fields are written to `todos`; Check-ins do not reference them.
+- `todo_times` holds one row per TODO, maintained by the application (`Tracker`): `idle_seconds` is the TODO's lifecycle time (created to DONE, or to now while pending) minus its accumulated In-progress time, and `time_spent_seconds` is its accumulated In-progress time (the TODO's Time spent).
+- At **Log off**, every TODO that is In progress is stopped — its open `in_progress_logs` row is closed at the Session's `logged_off_at` — and `todos.resume_in_progress` is set to 1. At the next login, `Tracker` clears the flag and opens a new `in_progress_logs` row at the new Session's `logged_in_at` for each resumed TODO. A DONE TODO cannot carry `resume_in_progress = 1`.
