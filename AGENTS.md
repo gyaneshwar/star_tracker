@@ -2,6 +2,14 @@
 
 **Do not take actions w.r.t core principals in ADRs without asking me what to do next.** Before creating , deleting and editing files or running commands that change state out of the project file, propose the next action and wait for my confirmation.
 
+**Ask before committing**: get the user's confirmation before running `git commit`, presenting the planned commit message with the ask. A request to change code is not a request to commit it.
+
+**Diagram every summary**: close each summary to the user with a Mermaid diagram showing the flow, architecture, or modules involved.
+
+**Write for agents**: apply the writing-for-agents skill whenever creating or editing an agent-facing doc (AGENTS.md, a skill, or any doc reached through a pointer).
+
+**Branch and PR**: make every change on a branch, never directly on `main`; open a pull request into `main` for each change and merge only after review. State the reasons for the change in the PR and include a Mermaid diagram of the affected flow, architecture, or modules to make the review easy to navigate.
+
 ## Agent skills
 
 
@@ -20,7 +28,11 @@ Single-context: `GLOSSARY.md` at the root, ADRs under `docs/adr/`. See `docs/age
 
 ### Agent workflow
 
-Main agent (`deepseek-v4-pro`) owns critical decisions and final results; `deepseek-flash` sub-agents handle only self-contained operations they can finish properly. Read when delegating, budgeting tokens (1M per task), or estimating completion. See `docs/agents/agent-workflow.md`.
+Main agent Spark (`spark`, model `deepseek-v4-pro`) owns critical decisions and final results; `deepseek-flash` sub-agents handle only self-contained operations they can finish properly. Read when delegating, budgeting tokens (1M per task), or estimating completion. See `docs/agents/agent-workflow.md`.
+
+## Architecture
+
+Layers, feature modules, and the request path: see `docs/architecture.md`. Read it before changing module boundaries, adding a feature module, or wiring a new Tauri command; update it when those change.
 
 ## Coding standards
 
