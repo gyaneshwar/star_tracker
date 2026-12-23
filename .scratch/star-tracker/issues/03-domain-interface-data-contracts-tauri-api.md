@@ -4,10 +4,10 @@
 
 **Blocked by:** 02 (database schema and data models)
 
-**Status:** ready-for-agent
+**Status:** completed
 
-- [ ] One `Tracker` interface/type is defined, grouping every feature as a function (one function per feature).
-- [ ] Data contracts (DTOs) are defined for: Stage, countdown state, TODO, In-progress timing, Check-in (STAR fields), Session/Time spent, and report aggregates.
-- [ ] A Tauri command exists for every public `Tracker` function, as a thin one-to-one pass-through.
-- [ ] The domain layer has no dependency on Tauri or the webview; only the command wrappers reference Tauri.
-- [ ] The project compiles with the domain functions left as `todo!()` stubs.
+- [x] One `Tracker` interface/type is defined, grouping every feature as a function (one function per feature).
+- [x] Data contracts (DTOs) are defined for: Stage, countdown state, TODO, In-progress timing, Check-in (STAR fields), Session/Time spent, and report aggregates.
+- [x] A Tauri command exists for every public `Tracker` function, as a thin one-to-one pass-through.
+- [x] The domain layer has no dependency on Tauri or the webview; only the command wrappers reference Tauri.
+- [x] The project compiles with the domain functions left as `todo!()` stubs.
