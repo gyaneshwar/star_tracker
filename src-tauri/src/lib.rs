@@ -1,7 +1,7 @@
 //! Star Tracker desktop application core.
 
 mod logging;
-mod storage;
+pub mod storage;
 
 use std::sync::Mutex;
 

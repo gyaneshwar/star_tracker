@@ -4,12 +4,12 @@
 
 **Blocked by:** 01 (project scaffold)
 
-**Status:** ready-for-agent
+**Status:** completed
 
-- [ ] A migration mechanism creates the schema idempotently on first run and upgrades it on later runs.
-- [ ] A `sessions` entity records login time, Log off time, and computed Time spent.
-- [ ] A `todos` entity records text, order, done state, and carry-forward flag (TODO carries to next day; DONE does not).
-- [ ] An in-progress time-log entity records per-TODO start/stop events with date and time.
-- [ ] A `check-ins` entity records the parsed STAR fields and the date/time saved.
-- [ ] A configuration store persists Stages (color + percentage), categorization keywords, ideal timeout, shape, sizes, and countdown duration.
-- [ ] The schema uses the domain vocabulary (Session, Ping, TODO, DONE, In progress, Check-in, Stage, etc.) for its tables and columns.
+- [x] A migration mechanism creates the schema idempotently on first run and upgrades it on later runs.
+- [x] A `sessions` entity records login time, Log off time, and computed Time spent.
+- [x] A `todos` entity records text, order, done state, and carry-forward flag (TODO carries to next day; DONE does not).
+- [x] An in-progress time-log entity records per-TODO start/stop events with date and time.
+- [x] A `check-ins` entity records the parsed STAR fields and the date/time saved.
+- [x] A configuration store persists Stages (color + percentage), categorization keywords, ideal timeout, shape, sizes, and countdown duration.
+- [x] The schema uses the domain vocabulary (Session, Ping, TODO, DONE, In progress, Check-in, Stage, etc.) for its tables and columns.
