@@ -3,14 +3,14 @@
 use super::{Error, Todo, TodoList, Tracker};
 
 impl Tracker {
-    /// Lists pending TODOs and DONE items in display order.
+    /// Lists pending TODOs and DONE items in display order, with live timing at `now`.
     ///
     /// # Errors
     /// Returns an error if the TODOs cannot be read.
     ///
     /// # Panics
     /// Panics until the feature is implemented.
-    pub fn todo_list(&self) -> Result<TodoList, Error> {
+    pub fn todo_list(&self, _now: &str) -> Result<TodoList, Error> {
         todo!("TODO lifecycle is implemented in ticket 07")
     }
 

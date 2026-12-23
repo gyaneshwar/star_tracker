@@ -64,10 +64,10 @@ pub fn resume_countdown(state: TrackerState<'_>, now: String) -> Result<Countdow
     lock_tracker(&state)?.resume_countdown(&now)
 }
 
-/// Lists pending TODOs and DONE items.
+/// Lists pending TODOs and DONE items at `now`.
 #[tauri::command]
-pub fn todo_list(state: TrackerState<'_>) -> Result<TodoList, Error> {
-    lock_tracker(&state)?.todo_list()
+pub fn todo_list(state: TrackerState<'_>, now: String) -> Result<TodoList, Error> {
+    lock_tracker(&state)?.todo_list(&now)
 }
 
 /// Adds a TODO unless it duplicates an existing one.
@@ -127,13 +127,14 @@ pub fn pause_in_progress(
     lock_tracker(&state)?.pause_in_progress(todo_id, pause_reason.as_deref(), &now)
 }
 
-/// Returns the timing and history for one TODO.
+/// Returns the timing and history for one TODO at `now`.
 #[tauri::command]
 pub fn in_progress_timing(
     state: TrackerState<'_>,
     todo_id: i64,
+    now: String,
 ) -> Result<InProgressTiming, Error> {
-    lock_tracker(&state)?.in_progress_timing(todo_id)
+    lock_tracker(&state)?.in_progress_timing(todo_id, &now)
 }
 
 /// Parses and saves a STAR-format Check-in at `now`.
@@ -174,46 +175,59 @@ pub fn log_off(
     lock_tracker(&state)?.log_off(lists, &now)
 }
 
-/// Returns the open Session, if any.
+/// Returns the open Session, if any, with Time spent evaluated at `now`.
 #[tauri::command]
-pub fn current_session(state: TrackerState<'_>) -> Result<Option<Session>, Error> {
-    lock_tracker(&state)?.current_session()
+pub fn current_session(state: TrackerState<'_>, now: String) -> Result<Option<Session>, Error> {
+    lock_tracker(&state)?.current_session(&now)
 }
 
-/// Builds the calendar for `year`, marking `today` as the current day.
+/// Builds the calendar for `year`, marking the date of `now` as the current day.
 #[tauri::command]
 pub fn calendar_report(
     state: TrackerState<'_>,
     year: i32,
-    today: String,
+    now: String,
 ) -> Result<CalendarReport, Error> {
-    lock_tracker(&state)?.calendar_report(year, &today)
+    lock_tracker(&state)?.calendar_report(year, &now)
 }
 
-/// Builds the report for `date`.
+/// Builds the report for `date`, with Time spent evaluated at `now`.
 #[tauri::command]
-pub fn day_report(state: TrackerState<'_>, date: String) -> Result<DayReport, Error> {
-    lock_tracker(&state)?.day_report(&date)
+pub fn day_report(
+    state: TrackerState<'_>,
+    date: String,
+    now: String,
+) -> Result<DayReport, Error> {
+    lock_tracker(&state)?.day_report(&date, &now)
 }
 
-/// Builds the week report containing `date`.
+/// Builds the week report containing `date`, with Time spent evaluated at `now`.
 #[tauri::command]
-pub fn week_report(state: TrackerState<'_>, date: String) -> Result<WeekReport, Error> {
-    lock_tracker(&state)?.week_report(&date)
+pub fn week_report(
+    state: TrackerState<'_>,
+    date: String,
+    now: String,
+) -> Result<WeekReport, Error> {
+    lock_tracker(&state)?.week_report(&date, &now)
 }
 
-/// Builds the report for `month` of `year`.
+/// Builds the report for `month` of `year`, with Time spent evaluated at `now`.
 #[tauri::command]
 pub fn month_report(
     state: TrackerState<'_>,
     year: i32,
     month: u8,
+    now: String,
 ) -> Result<MonthReport, Error> {
-    lock_tracker(&state)?.month_report(year, month)
+    lock_tracker(&state)?.month_report(year, month, &now)
 }
 
-/// Builds the report for `year`.
+/// Builds the report for `year`, with Time spent evaluated at `now`.
 #[tauri::command]
-pub fn year_report(state: TrackerState<'_>, year: i32) -> Result<YearReport, Error> {
-    lock_tracker(&state)?.year_report(year)
+pub fn year_report(
+    state: TrackerState<'_>,
+    year: i32,
+    now: String,
+) -> Result<YearReport, Error> {
+    lock_tracker(&state)?.year_report(year, &now)
 }

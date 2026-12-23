@@ -34,14 +34,14 @@ impl Tracker {
         todo!("In-progress timing is implemented in ticket 08")
     }
 
-    /// Returns the timing and start/stop history for one TODO.
+    /// Returns the timing and start/stop history for one TODO at `now`.
     ///
     /// # Errors
     /// Returns an error if the TODO is missing or its timing cannot be read.
     ///
     /// # Panics
     /// Panics until the feature is implemented.
-    pub fn in_progress_timing(&self, _todo_id: i64) -> Result<InProgressTiming, Error> {
+    pub fn in_progress_timing(&self, _todo_id: i64, _now: &str) -> Result<InProgressTiming, Error> {
         todo!("In-progress timing is implemented in ticket 08")
     }
 }

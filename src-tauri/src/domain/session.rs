@@ -36,14 +36,14 @@ impl Tracker {
         todo!("Log off is implemented in ticket 10")
     }
 
-    /// Returns the open Session, if one exists.
+    /// Returns the open Session, if one exists, with Time spent evaluated at `now`.
     ///
     /// # Errors
     /// Returns an error if the Session cannot be read.
     ///
     /// # Panics
     /// Panics until the feature is implemented.
-    pub fn current_session(&self) -> Result<Option<Session>, Error> {
+    pub fn current_session(&self, _now: &str) -> Result<Option<Session>, Error> {
         todo!("Session accounting is implemented in ticket 10")
     }
 }
