@@ -8,7 +8,7 @@
 
 **Write for agents**: apply the writing-for-agents skill whenever creating or editing an agent-facing doc (AGENTS.md, a skill, or any doc reached through a pointer).
 
-**Branch and PR**: make every change on a branch, never directly on `main`; open a pull request into `main` for each change and merge only after review. State the reasons for the change in the PR and include a Mermaid diagram of the affected flow, architecture, or modules to make the review easy to navigate.
+**Branch and PR**: make every change on a branch, never directly on `main`; open a pull request into `main` for each change and do not commit without user approval, make sure the respective issue (see `docs/agents/issue-tracker.md`)  is also updated with appropriate status in the same changes. State the reasons for the change in the PR and include a Mermaid diagram of the affected flow, architecture, or modules to make the review easy to navigate.
 
 ## Agent skills
 
