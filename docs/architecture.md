@@ -2,7 +2,7 @@
 
 Star Tracker is a Tauri v2 desktop app: a vanilla TypeScript frontend in the system webview, a Rust core, and a bundled SQLite database. Decisions: [ADR-0001](./adr/0001-tauri-v2-window-layer.md), [ADR-0002](./adr/0002-sqlite-for-storage.md), [ADR-0003](./adr/0003-vanilla-typescript-frontend.md). Behaviour is specified in the [spec](../.scratch/star-tracker/spec.md).
 
-The diagrams show the target architecture. The scaffold holds the window layer, the SQLite connection and schema migrations (`storage.rs`, `migrations/`), and logging (`logging.rs`); the `Tracker` seam, Tauri commands, and frontend panels are built by the feature issues under `.scratch/star-tracker/issues/`.
+The diagrams show the target architecture. The scaffold holds the window layer, the SQLite connection and schema migrations (`storage.rs`, `migrations/`), and logging (`logging.rs`). The domain seam lives in `src/domain/`: `mod.rs` defines `Tracker` and its error type, `contracts.rs` holds the DTOs, and one file per feature holds that feature's functions as `todo!()` stubs until its ticket implements them. `src/commands.rs` registers one Tauri command per public `Tracker` function and is the only module that references Tauri. Frontend panels are built by the feature issues under `.scratch/star-tracker/issues/`.
 
 ## Layers
 
@@ -37,13 +37,16 @@ flowchart TB
 
 - The **window layer** is configured in `src-tauri/tauri.conf.json` and opened by `src-tauri/src/lib.rs`; the visible square/circle shape is drawn in the frontend, with click-through corners via `set_ignore_cursor_events`.
 - The **frontend** renders state and forwards user events; it holds no domain logic.
-- **Tauri commands** are thin one-to-one pass-throughs to `Tracker`; only they reference Tauri.
+- **Tauri commands** (`src/commands.rs`) are thin one-to-one pass-throughs to `Tracker`; only they reference Tauri, and `lib.rs` manages `Mutex<Tracker>` as app state. The commands return domain DTOs directly and map `domain::Error` into Tauri's invoke error at the boundary.
 - **`Tracker`** is the single seam that owns all behaviour and the only side tests enter; keep it free of Tauri and webview dependencies.
+- **DTOs** (`src/domain/contracts.rs`) always use the domain vocabulary (`Stage`, `Todo`, `CheckIn`, `Session`, `Time spent`, etc.) and serialize as the same JSON keys the webview consumes.
 - **`storage.rs`** opens `star-tracker.db` from the app data directory with `PRAGMA foreign_keys = ON`, applies pending SQL migrations from `migrations/` during startup, and tracks the applied version in `PRAGMA user_version`; **`logging.rs`** writes runtime errors and panics to `star-tracker.log` in the platform log directory, falling back to stderr.
 
 ## Feature modules
 
 Every feature is a single function grouped under `Tracker`. All feature modules persist through `storage.rs`. Domain vocabulary comes from [GLOSSARY.md](../GLOSSARY.md).
+
+Each feature module is a file under `src/domain/` that adds an `impl Tracker` block: `countdown.rs`, `todo.rs`, `in_progress.rs`, `check_in.rs`, `session.rs`, `reports.rs`, and `configuration.rs`. Feature functions take caller-supplied `now`/`date` values rather than reading the clock, so the domain stays deterministic for tests.
 
 ```mermaid
 flowchart LR
