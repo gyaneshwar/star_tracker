@@ -2,7 +2,7 @@
 
 Star Tracker is a Tauri v2 desktop app: a vanilla TypeScript frontend in the system webview, a Rust core, and a bundled SQLite database. Decisions: [ADR-0001](./adr/0001-tauri-v2-window-layer.md), [ADR-0002](./adr/0002-sqlite-for-storage.md), [ADR-0003](./adr/0003-vanilla-typescript-frontend.md). Behaviour is specified in the [spec](../.scratch/star-tracker/spec.md).
 
-The diagrams show the target architecture. The scaffold holds the window layer, the SQLite connection and schema migrations (`storage.rs`, `migrations/`), and logging (`logging.rs`). The domain seam lives in `src/domain/`: `mod.rs` defines `Tracker` and its error type, `contracts.rs` holds the DTOs, and one file per feature holds that feature's functions as `todo!()` stubs until its ticket implements them. `src/commands.rs` registers one Tauri command per public `Tracker` function and is the only module that references Tauri. Frontend panels are built by the feature issues under `.scratch/star-tracker/issues/`.
+The diagrams show the target architecture. The scaffold holds the window layer, the SQLite connection and schema migrations (`storage.rs`, `migrations/`), and logging (`logging.rs`). The domain seam lives in `src/domain/`: `mod.rs` defines `Tracker` and its error type, `contracts.rs` holds the DTOs, `timestamp.rs` parses and formats ISO-8601 UTC timestamps, and one file per feature holds that feature's functions. `countdown.rs` and `configuration.rs` are implemented; the remaining feature files hold `todo!()` stubs until their tickets implement them. `src/commands.rs` registers one Tauri command per public `Tracker` function and is the only module that references Tauri. Frontend panels are built by the feature issues under `.scratch/star-tracker/issues/`.
 
 ## Layers
 
@@ -44,9 +44,11 @@ flowchart TB
 
 ## Feature modules
 
-Every feature is a single function grouped under `Tracker`. All feature modules persist through `storage.rs`. Domain vocabulary comes from [GLOSSARY.md](../GLOSSARY.md).
+Every feature is a single function grouped under `Tracker`. Feature modules persist their data through `storage.rs`; the Countdown keeps its running state (cycle anchor, Pause, `last_ping_at`) in memory on `Tracker`, so it starts fresh at app launch. Domain vocabulary comes from [GLOSSARY.md](../GLOSSARY.md).
 
 Each feature module is a file under `src/domain/` that adds an `impl Tracker` block: `countdown.rs`, `todo.rs`, `in_progress.rs`, `check_in.rs`, `session.rs`, `reports.rs`, and `configuration.rs`. Feature functions take caller-supplied `now`/`date` values rather than reading the clock, so the domain stays deterministic for tests.
+
+The **Countdown** module evaluates `countdown(now)`, `pause_countdown(now)`, and `resume_countdown(now)` against the configured duration and Stages: it fires a Ping at each due boundary, auto-restarts on an anchored schedule, freezes remaining time and Stage while paused, and validates Pause/resume ordering. The **Configuration** module loads and saves the `configuration` keys (`stages`, `categorization_keywords`, `ideal_timeout_seconds`, `shape`, `sizes`, `countdown_duration_seconds`) and rejects a zero duration, blank Stage colors, non-positive percentages, or Stages that do not sum to 100 within 1e-6.
 
 ```mermaid
 flowchart LR

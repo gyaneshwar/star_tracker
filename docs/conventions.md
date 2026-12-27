@@ -9,7 +9,8 @@ Project-specific patterns to follow when writing code, tests, issues, or docs.
   domain — the domain stays deterministic and testable.
 - Prefer invariants in the schema (`CHECK` constraints, partial unique indexes, generated
   columns) over checks only in application code.
-- Timestamps are ISO-8601 UTC text.
+- Timestamps are ISO-8601 UTC text, parsed and formatted through `src/domain/timestamp.rs`
+  (`time` crate).
 - Tickets live in `.scratch/<feature-slug>/issues/NN-<slug>.md`; each has a `Status:` line and a
   checkbox list that is the definition of done. Spec: `.scratch/<feature-slug>/spec.md`.
 
