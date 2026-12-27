@@ -4,15 +4,15 @@
 
 **Blocked by:** 04 (test harness)
 
-**Status:** ready-for-agent
+**Status:** completed
 
-- [ ] Countdown defaults to 60 minutes and is configurable.
-- [ ] Stages are ordered, each with a color and a percentage, and all percentages sum to 100.
-- [ ] The default Stages are four (green → yellow → orange → red, 25% each).
-- [ ] A Ping fires when the countdown reaches zero.
-- [ ] The countdown auto-restarts after each Ping.
-- [ ] Pause stops the countdown and resume continues it.
-- [ ] Tests are written first and cover Stage partitioning, Ping, auto-restart, and Pause/resume.
+- [x] Countdown defaults to 60 minutes and is configurable.
+- [x] Stages are ordered, each with a color and a percentage, and all percentages sum to 100.
+- [x] The default Stages are four (green → yellow → orange → red, 25% each).
+- [x] A Ping fires when the countdown reaches zero.
+- [x] The countdown auto-restarts after each Ping.
+- [x] Pause stops the countdown and resume continues it.
+- [x] Tests are written first and cover Stage partitioning, Ping, auto-restart, and Pause/resume.
 
 ## Comments
 
