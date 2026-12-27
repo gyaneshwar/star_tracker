@@ -12,7 +12,7 @@
 
 **Normal response plus visual Card**: every response gives the normal agent answer, then a visual Card from the `visual-cards` skill (`~/.agents/skills/visual-cards/SKILL.md`). The normal answer comes first; this project overrides the skill's Card-only output. Every summary includes a diagram of the flow, architecture, or modules inside its Card. A greeting or a one-line fact stays one chat line.
 
-**Summary while working**: before each step or tool batch, state in one or two lines what you are doing and why. After tool output, state what it showed and what comes next. On a long task, keep a running summary of done, in progress, and next, with counters for failed steps, passed steps, and total steps.
+**Live progress in the UI**: keep the session `todos` table current as work advances — insert the steps as `pending`, mark the active step `in_progress` before starting it, and mark it `done` once its result is verified. VS Code renders this list live while you work, so chat narration stays to a short line at each turn boundary.
 
 **Write for agents**: apply the writing-for-agents skill whenever creating or editing an agent-facing doc (AGENTS.md, a skill, or any doc reached through a pointer).
 
