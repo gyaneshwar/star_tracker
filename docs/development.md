@@ -39,7 +39,9 @@ npm run typecheck
 npm run build
 ```
 
-`src-tauri/tests/storage.rs` is the integration test suite; there is no frontend test runner yet.
+Domain tests live in `src-tauri/tests/` and use `TestHarness` from
+`src-tauri/tests/common/mod.rs` (a fresh in-memory SQLite database per test). `src-tauri/tests/storage.rs`
+covers schema and persistence. There is no frontend test runner yet.
 
 ## Git workflow scripts
 
