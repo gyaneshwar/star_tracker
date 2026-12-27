@@ -32,4 +32,8 @@ Read each document below and update every one that describes behaviour the chang
 - `AGENTS.md` — working agreement and pointers; `docs/development.md` — run/verify commands; `docs/conventions.md` — conventions and coding standards.
 - `docs/agents/*.md` — when workflow, issue-tracker, or agent-workflow rules change.
 
-**Done when:** all four commands pass and every document that describes the touched behaviour states the new behaviour, with its Mermaid diagrams updated. Reply with a one-line per-check result and the list of documents changed (or "no doc changes needed" with the reason).
+## 3. Keep the response gates
+
+Update the session `todos` table as each check and the doc sweep finish. End the final response with the normal answer first, then an inline `html-preview` Card from the project `star-tracker-visual-cards` skill ([`../star-tracker-visual-cards/SKILL.md`](../star-tracker-visual-cards/SKILL.md)) with a diagram.
+
+**Done when:** the session `todos` table is current, all four commands pass, every document that describes the touched behaviour states the new behaviour with its Mermaid diagrams updated, and the response carries the visual Card. Reply with a one-line per-check result and the list of documents changed (or "no doc changes needed" with the reason).

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "hooks": {
+    "userPromptSubmitted": [
+      {
+        "type": "command",
+        "bash": "bash \"$COPILOT_HOOK_DIR/response-gates.sh\"",
+        "timeoutSec": 10
+      }
+    ]
+  }
+}

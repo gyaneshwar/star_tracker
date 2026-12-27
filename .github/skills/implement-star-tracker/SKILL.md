@@ -12,6 +12,14 @@ This skill is the single source of truth for the branch, commit, issue-completio
 
 Use it as `/implement-star-tracker <issue path or #NN>`.
 
+Every turn follows the response gates in [AGENTS.md](../../../AGENTS.md): keep the session `todos` table current with the `sql` tool, and end with the normal answer first, then a visual Card from the project `star-tracker-visual-cards` skill (`.github/skills/star-tracker-visual-cards/SKILL.md`).
+
+## 0. Plan in the session todos
+
+Using the `sql` tool on the session `todos` table, insert the steps of this skill that apply (1–8, plus their sub-steps) as `pending` before starting work. Mark the active step `in_progress` before starting it, mark it `done` once its `Done when:` criterion is verified, and refresh the table at every turn boundary.
+
+**Done when:** the session `todos` table lists the planned steps and the active step is `in_progress`.
+
 ## 1. Resolve the ticket
 
 Resolve the user's reference to a file under `.scratch/star-tracker/issues/`: a path, or `#NN` matching `NN-*.md`. State the issue title before starting. If the reference is ambiguous, ask.
@@ -76,4 +84,6 @@ Call the Skill tool with `verify-change`. It runs the project commands and sweep
 
 ## 8. Close
 
-Summarise the work in the normal response and its visual Card from the `visual-cards` skill, with a diagram of the affected flow, architecture, or modules (AGENTS.md: normal response plus visual Card). Done when the tests and build pass, every affected doc reflects the new behaviour, the issue is complete, and the PR is open.
+End every turn — not only Close — with the normal response first, then a visual Card from the project `star-tracker-visual-cards` skill ([`.github/skills/star-tracker-visual-cards/SKILL.md`](../star-tracker-visual-cards/SKILL.md)) with a diagram of the affected flow, architecture, or modules, and leave the session `todos` table current.
+
+Done when the tests and build pass, every affected doc reflects the new behaviour, the issue is complete, the PR is open, the final response carries its visual Card, and every finished todo is `done`.

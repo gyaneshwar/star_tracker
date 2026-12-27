@@ -58,3 +58,16 @@ Branch, commit, issue-completion, and PR rules live in
 
 CI (`.github/workflows/ci.yml`) runs on every PR into `main`: `cargo test`, `cargo clippy
 --all-targets -- -D warnings`, `npm run typecheck`, and `npm run build`.
+
+## Agent skills and hooks
+
+Project skills live in `.github/skills/`: `implement-star-tracker` (branch, commit, issue, and PR
+gates), `grill-ticket`, `verify-change`, and `star-tracker-visual-cards` (the in-repo normal
+answer plus visual Card template required by `AGENTS.md`).
+
+Hooks in `.github/hooks/`:
+
+- `verify-change` (post-edit): runs `npm run typecheck` and `cargo test` after code edits and
+  reminds the model to sweep the docs.
+- `response-gates` (every user prompt): restates the session `todos` update and the normal answer
+  plus visual Card gates.

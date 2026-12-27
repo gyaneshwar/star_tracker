@@ -85,6 +85,8 @@ lines.push(
   "docs/adr/, docs/development.md, docs/conventions.md, .scratch/star-tracker/spec.md and the",
   "issue file, README.md, AGENTS.md.",
   'Use the "verify-change" skill.',
+  "",
+  "Before your next response: refresh the session `todos` table and end with the normal answer plus the project `star-tracker-visual-cards` Card.",
 );
 
 process.stdout.write(JSON.stringify({ additionalContext: lines.join("\n") }));
