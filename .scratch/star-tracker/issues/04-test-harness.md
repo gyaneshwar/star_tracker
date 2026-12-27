@@ -4,12 +4,12 @@
 
 **Blocked by:** 03 (domain interface, data contracts, and Tauri command API)
 
-**Status:** ready-for-agent
+**Status:** completed
 
-- [ ] A test harness constructs a fresh `Tracker` backed by an in-memory or temp-file SQLite for each test.
-- [ ] Tests run in-process and are isolated (no shared state between tests).
-- [ ] At least one trivial smoke test passes, proving the harness works.
-- [ ] The documented convention is established: tests assert external behaviour of the domain seam, not implementation details.
+- [x] A test harness constructs a fresh `Tracker` backed by an in-memory or temp-file SQLite for each test.
+- [x] Tests run in-process and are isolated (no shared state between tests).
+- [x] At least one trivial smoke test passes, proving the harness works.
+- [x] The documented convention is established: tests assert external behaviour of the domain seam, not implementation details.
 
 ## Comments
 
