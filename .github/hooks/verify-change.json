@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "hooks": {
+    "postToolUse": [
+      {
+        "type": "command",
+        "matcher": "edit|create",
+        "bash": "bash \"$COPILOT_HOOK_DIR/verify-change.sh\"",
+        "timeoutSec": 180
+      }
+    ]
+  }
+}

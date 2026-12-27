@@ -3,6 +3,7 @@ name = "star-tracker"
 version = "0.1.0"
 description = "A floating countdown timer with TODO tracking, check-ins, and calendar reporting"
 edition = "2024"
+publish = false
 
 [lib]
 name = "star_tracker_lib"
@@ -28,6 +29,10 @@ trivial_numeric_casts = "warn"
 unused_lifetimes = "warn"
 
 [lints.clippy]
+# Private, unpublished app: crates.io metadata (license, repository, keywords, categories) does not apply.
+cargo_common_metadata = { level = "allow", priority = 1 }
+# Duplicate transitive versions come from Tauri and its platform dependencies.
+multiple_crate_versions = { level = "allow", priority = 1 }
 cargo = { level = "warn", priority = -1 }
 complexity = { level = "warn", priority = -1 }
 correctness = { level = "warn", priority = -1 }

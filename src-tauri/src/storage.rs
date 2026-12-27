@@ -27,15 +27,15 @@ pub enum Error {
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::Sqlite(error) => write!(formatter, "SQLite error: {error}"),
+            Self::Sqlite(error) => write!(f, "SQLite error: {error}"),
             Self::NewerSchemaVersion { found, supported } => write!(
-                formatter,
+                f,
                 "database schema version {found} is newer than supported version {supported}"
             ),
             Self::MigrationGap { expected, found } => write!(
-                formatter,
+                f,
                 "expected migration version {expected} but found {found}"
             ),
         }

@@ -3,6 +3,11 @@
 //! This is the only module that references Tauri; all behaviour lives in
 //! [`domain`].
 
+#![allow(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command arguments are deserialized as owned values"
+)]
+
 use std::sync::Mutex;
 
 use serde_json::Value;
@@ -26,9 +31,10 @@ type TrackerState<'a> = State<'a, Mutex<Tracker>>;
 fn lock_tracker<'a>(
     state: &'a TrackerState<'_>,
 ) -> Result<std::sync::MutexGuard<'a, Tracker>, Error> {
-    state
-        .lock()
-        .map_err(|_| Error::InvalidState("tracker state lock was poisoned".to_owned()))
+    state.lock().map_err(|error| {
+        log::error!("tracker state lock was poisoned: {error}");
+        Error::InvalidState("tracker state lock was poisoned".to_owned())
+    })
 }
 
 /// Loads the persisted configuration.

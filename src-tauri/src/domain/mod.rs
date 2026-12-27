@@ -66,13 +66,13 @@ pub enum Error {
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::Storage(error) => write!(formatter, "{error}"),
-            Self::Sqlite(error) => write!(formatter, "SQLite error: {error}"),
-            Self::NotFound { entity, id } => write!(formatter, "{entity} {id} was not found"),
-            Self::InvalidState(message) => write!(formatter, "invalid state: {message}"),
-            Self::InvalidInput(message) => write!(formatter, "invalid input: {message}"),
+            Self::Storage(error) => write!(f, "{error}"),
+            Self::Sqlite(error) => write!(f, "SQLite error: {error}"),
+            Self::NotFound { entity, id } => write!(f, "{entity} {id} was not found"),
+            Self::InvalidState(message) => write!(f, "invalid state: {message}"),
+            Self::InvalidInput(message) => write!(f, "invalid input: {message}"),
         }
     }
 }
