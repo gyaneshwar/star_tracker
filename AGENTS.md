@@ -1,28 +1,24 @@
 ## Working agreement
 
+**Ask before acting outside this project**: before creating, editing, or deleting any file outside the repository, running a command that changes state there, or searching, reading, or researching outside it, ask the user and wait for confirmation.
+
+**Preflight tools and approve strategy**: before starting work, check `GLOSSARY.md` and `docs/adr/` for ambiguity (ask the user if still unclear), check every tool the plan needs, then give the user a tool health report, the strategy, and the steps; continue only after approval. Present the latest strategy and steps for approval whenever they change.
+
+**Stop on errors**: when a step or tool fails, stop and consult the user before retrying or changing approach.
+
 **Ask before ADR changes**: do not act on core principles in ADRs without asking what to do next.
-
-**Ask before changing files outside this project**: before creating, editing, or deleting any file outside the repository — or running a command that changes state there — propose the change and wait for confirmation.
-
-**Ask before searching outside this project**: ask the user before searching, reading, or researching anything outside the repository.
-
-**List strategy before online research**: before starting online research, list the strategy and steps first.
 
 **Design sessions produce docs**: `/grill-with-docs`, `/to-spec`, `/domain-modeling`, `/wayfinder` and similar sessions produce documents and decisions only — no source files, no migrations. Close by asking what to do next.
 
-**Ask before assuming**: when requirements or a ticket's wording are ambiguous, check `GLOSSARY.md` and `docs/adr/` first, then ask the user rather than picking an interpretation.
+**Normal response plus visual Card**: every response gives the normal agent answer, then a visual Card from the `visual-cards` skill (`~/.agents/skills/visual-cards/SKILL.md`). The normal answer comes first; this project overrides the skill's Card-only output. Every summary includes a diagram of the flow, architecture, or modules inside its Card. A greeting or a one-line fact stays one chat line.
 
-**Ask before committing**: get the user's confirmation before running `git commit`, presenting the planned commit message with the ask. A request to change code is not a request to commit it.
-
-**Normal response plus visual Card**: every response gives the normal agent answer, then a visual Card from the `visual-cards` skill (`~/.agents/skills/visual-cards/SKILL.md`). The normal answer comes first; this project overrides the skill's Card-only output. A greeting or a one-line fact stays one chat line.
-
-**Diagram every summary**: every summary shows the flow, architecture, or modules involved — as the diagram inside its visual Card.
+**Summary while working**: before each step or tool batch, state in one or two lines what you are doing and why. After tool output, state what it showed and what comes next. On a long task, keep a running summary of done, in progress, and next, with counters for failed steps, passed steps, and total steps.
 
 **Write for agents**: apply the writing-for-agents skill whenever creating or editing an agent-facing doc (AGENTS.md, a skill, or any doc reached through a pointer).
 
 **Verify docs with every change**: before finishing any code or architecture change, check which documents describe the touched behaviour and update each with the proper text and Mermaid diagrams — docs/architecture.md, GLOSSARY.md, docs/adr/, spec and issue files, README.md, and this file. Done means every affected document reflects the new behaviour.
 
-**Branch and PR**: the `implement-star-tracker` skill (`.github/skills/implement-star-tracker/SKILL.md`) is the single source of truth for the branch, commit, issue-completion, and PR strategy. Read it before branching, committing, completing an issue, or opening a PR.
+**Branch and PR**: the `implement-star-tracker` skill (`.github/skills/implement-star-tracker/SKILL.md`) is the single source of truth for the branching, commit approval, issue-completion, and PR strategy. Read it before branching, committing, completing an issue, or opening a PR.
 
 ## Pointers
 

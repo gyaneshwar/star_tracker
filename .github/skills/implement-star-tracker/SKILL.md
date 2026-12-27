@@ -45,7 +45,7 @@ Call the Skill tool with `grill-ticket` on the issue file. Do not write code unt
 
 - Branch naming: `<type>/<issue-slug>` (for example `feature/countdown-core`, `docs/copilot-instructions`). Never commit on `main`; when on `main`, create the branch from `main` first.
 - Write the planned commit message to a temporary file outside the repository (`mktemp`). Keep the subject line at most 72 characters and add a body explaining why when the change is non-trivial.
-- Present the planned message to the user and wait for explicit approval (AGENTS.md: ask before committing).
+- Present the planned message to the user and wait for explicit approval.
 - Run `.github/scripts/commit.sh <message-file>`. It refuses `main`, `master`, detached HEAD, secrets, and generated paths, and appends the Copilot co-author trailer when absent.
 - Delete the temporary message file.
 
@@ -76,4 +76,4 @@ Call the Skill tool with `verify-change`. It runs the project commands and sweep
 
 ## 8. Close
 
-Summarise the work in the normal response and its visual Card from the `visual-cards` skill, with a diagram of the affected flow, architecture, or modules (AGENTS.md: normal response plus visual Card, diagram every summary). Done when the tests and build pass, every affected doc reflects the new behaviour, the issue is complete, and the PR is open.
+Summarise the work in the normal response and its visual Card from the `visual-cards` skill, with a diagram of the affected flow, architecture, or modules (AGENTS.md: normal response plus visual Card). Done when the tests and build pass, every affected doc reflects the new behaviour, the issue is complete, and the PR is open.
