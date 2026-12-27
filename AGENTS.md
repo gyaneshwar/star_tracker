@@ -1,6 +1,12 @@
 ## Working agreement
 
-**Ask before ADR or state changes**: do not act on core principles in ADRs without asking what to do next. Before creating, deleting, or editing files or running commands that change state out of the project, propose the next action and wait for confirmation.
+**Ask before ADR changes**: do not act on core principles in ADRs without asking what to do next.
+
+**Ask before changing files outside this project**: before creating, editing, or deleting any file outside the repository — or running a command that changes state there — propose the change and wait for confirmation.
+
+**Ask before searching outside this project**: ask the user before searching, reading, or researching anything outside the repository.
+
+**List strategy before online research**: before starting online research, list the strategy and steps first.
 
 **Design sessions produce docs**: `/grill-with-docs`, `/to-spec`, `/domain-modeling`, `/wayfinder` and similar sessions produce documents and decisions only — no source files, no migrations. Close by asking what to do next.
 
@@ -16,7 +22,7 @@
 
 **Verify docs with every change**: before finishing any code or architecture change, check which documents describe the touched behaviour and update each with the proper text and Mermaid diagrams — docs/architecture.md, GLOSSARY.md, docs/adr/, spec and issue files, README.md, and this file. Done means every affected document reflects the new behaviour.
 
-**Branch and PR**: make every change on a branch named `<type>/<issue-slug>` (for example `feature/domain-interface-data-contracts`), never directly on `main`; open a pull request into `main` for each change and do not commit without user approval. Keep the respective issue (see `docs/agents/issue-tracker.md`) updated with its status in the same changes: when its PR is up, set its `Status:` line to `completed` and tick every satisfied checkbox. State the reasons for the change in the PR and include a Mermaid diagram of the affected flow, architecture, or modules to make the review easy to navigate.
+**Branch and PR**: the `implement-star-tracker` skill (`.github/skills/implement-star-tracker/SKILL.md`) is the single source of truth for the branch, commit, issue-completion, and PR strategy. Read it before branching, committing, completing an issue, or opening a PR.
 
 ## Pointers
 
