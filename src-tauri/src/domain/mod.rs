@@ -11,6 +11,7 @@ mod countdown;
 mod in_progress;
 mod reports;
 mod session;
+mod timestamp;
 mod todo;
 
 use std::fmt;
@@ -30,18 +31,18 @@ use crate::storage;
 /// Feature functions are grouped into private modules, one per feature.
 #[derive(Debug)]
 pub struct Tracker {
-    #[allow(
-        dead_code,
-        reason = "feature functions are implemented in later tickets"
-    )]
     connection: Connection,
+    countdown: countdown::CountdownClock,
 }
 
 impl Tracker {
     /// Creates a tracker over an already opened and migrated database.
     #[must_use]
     pub fn new(connection: Connection) -> Self {
-        Self { connection }
+        Self {
+            connection,
+            countdown: countdown::CountdownClock::default(),
+        }
     }
 }
 
