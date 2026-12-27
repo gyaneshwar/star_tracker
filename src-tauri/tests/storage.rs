@@ -149,7 +149,7 @@ fn session_log_off_cannot_precede_login() {
         params!["2026-12-22T08:59:59Z"],
     );
 
-    assert!(result.is_err());
+    result.unwrap_err();
 }
 
 fn insert_session(connection: &Connection) -> i64 {
@@ -212,7 +212,7 @@ fn done_todo_does_not_carry_forward() {
         params![session_id, "Write schema", "2026-12-22T09:05:00Z"],
     );
 
-    assert!(result.is_err());
+    result.unwrap_err();
 }
 
 #[test]
@@ -263,7 +263,7 @@ fn done_todo_cannot_require_resume_in_progress() {
         params!["2026-12-22T10:00:00Z", todo_id],
     );
 
-    assert!(result.is_err());
+    result.unwrap_err();
 }
 
 #[test]
@@ -426,7 +426,7 @@ fn pause_reason_requires_stopped_in_progress_log() {
         params![todo_id, "2026-12-22T09:10:00Z", "Waiting on review"],
     );
 
-    assert!(result.is_err());
+    result.unwrap_err();
 }
 
 #[test]
@@ -446,7 +446,7 @@ fn todo_can_have_only_one_open_in_progress_log() {
         params![todo_id, "2026-12-22T09:20:00Z"],
     );
 
-    assert!(second_start.is_err());
+    second_start.unwrap_err();
 }
 
 #[test]
@@ -508,14 +508,14 @@ fn todo_times_rejects_negative_durations() {
          VALUES (?1, -1, 0)",
         params![todo_id],
     );
-    assert!(negative_idle.is_err());
+    negative_idle.unwrap_err();
 
     let negative_finish = connection.execute(
         "INSERT INTO todo_times (todo_id, idle_seconds, time_spent_seconds)
          VALUES (?1, 0, -1)",
         params![todo_id],
     );
-    assert!(negative_finish.is_err());
+    negative_finish.unwrap_err();
 }
 
 #[test]
@@ -535,7 +535,7 @@ fn todo_times_allows_only_one_row_per_todo() {
         params![todo_id],
     );
 
-    assert!(duplicate.is_err());
+    duplicate.unwrap_err();
 }
 
 #[test]
@@ -566,7 +566,7 @@ fn todo_times_cannot_reference_missing_todo() {
 
     let result = connection.execute("INSERT INTO todo_times (todo_id) VALUES (999)", []);
 
-    assert!(result.is_err());
+    result.unwrap_err();
 }
 
 #[test]
@@ -657,13 +657,13 @@ fn check_in_requires_action_and_allows_optional_fields() {
         "INSERT INTO check_ins (session_id, saved_at) VALUES (?1, ?2)",
         params![session_id, "2026-12-22T10:06:00Z"],
     );
-    assert!(missing_action.is_err());
+    missing_action.unwrap_err();
 
     let blank_action = connection.execute(
         "INSERT INTO check_ins (session_id, action, saved_at) VALUES (?1, ?2, ?3)",
         params![session_id, "   ", "2026-12-22T10:07:00Z"],
     );
-    assert!(blank_action.is_err());
+    blank_action.unwrap_err();
 }
 
 fn read_configuration(connection: &Connection, key: &str) -> Value {
@@ -730,7 +730,7 @@ fn configuration_rejects_non_json_values() {
         [],
     );
 
-    assert!(result.is_err());
+    result.unwrap_err();
 }
 
 #[test]
@@ -744,8 +744,8 @@ fn schema_and_data_survive_reopen_across_restarts() {
                 "UPDATE configuration SET value = ?1 WHERE key = 'shape'",
                 params![r#""circle""#],
             )
-            .unwrap();
-    }
+            .unwrap()
+    };
 
     let connection = database.connection();
     assert_eq!(schema_version(&connection), 1);
