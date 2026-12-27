@@ -40,3 +40,19 @@ npm run build
 ```
 
 `src-tauri/tests/storage.rs` is the integration test suite; there is no frontend test runner yet.
+
+## Git workflow scripts
+
+Branch, commit, issue-completion, and PR rules live in
+`.github/skills/implement-star-tracker/SKILL.md`.
+
+- `.github/scripts/commit.sh <message-file>` commits the current branch. It refuses `main`,
+  `master`, detached HEAD, secrets, and generated paths, and appends the Copilot co-author
+  trailer when absent.
+- `.github/scripts/create-pr.sh "<title>" <body-file>` pushes the current branch and creates or
+  updates the PR into `main`. The body must include `## Summary` and a fenced `mermaid` block.
+  The script uses `gh` when installed and authenticated; otherwise it calls the GitHub REST API
+  with the token from `git credential fill`.
+
+CI (`.github/workflows/ci.yml`) runs on every PR into `main`: `cargo test`, `cargo clippy
+--all-targets -- -D warnings`, `npm run typecheck`, and `npm run build`.

@@ -1,6 +1,6 @@
 ---
 name: implement-star-tracker
-description: "Star Tracker extension of /implement and single source of truth for the branch and PR strategy: grill the issue, branch, implement, verify tests and build, sweep the docs, complete the issue, and open the PR into main through the commit and PR scripts."
+description: "Star Tracker extension of /implement and single source of truth for the branch and PR strategy: grill the issue, branch, implement, verify tests and build, sweep the docs, complete the issue, and create or update the PR into main through the commit and PR scripts."
 disable-model-invocation: true
 ---
 
@@ -69,7 +69,7 @@ Call the Skill tool with `verify-change`. It runs the project commands and sweep
 - Commit the issue update through section 4 and `.github/scripts/commit.sh`; confirm the working tree is clean.
 - Write the PR body to a temporary file outside the repository. State why the change exists and include a Mermaid diagram of the affected flow, architecture, or modules. Use the `pr` skill's template when available; the body must contain `## Summary` and a fenced `mermaid` block.
 - Present the PR title and body to the user and get approval before pushing the branch and opening the PR.
-- Run `.github/scripts/create-pr.sh "<title>" <body-file>`. It refuses `main`, dirty trees, and an already open PR for the branch.
+- Run `.github/scripts/create-pr.sh "<title>" <body-file>`. It refuses `main` and dirty trees; when an open PR already exists for the branch, it updates the PR title and body. On every follow-up push, rerun it with the updated title and body.
 - Delete the temporary body file.
 
 **Done when:** the issue file is updated and committed, the working tree is clean, and `create-pr.sh` printed the PR URL into `main`.
